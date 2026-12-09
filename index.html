@@ -3,134 +3,423 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ScanWise AI</title>
+  <meta name="theme-color" content="#edf4ee">
+  <title>ScanWise AI | Smarter Food Choices</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
   <div id="disclaimer-banner">
-  ⚠️ ScanWise AI is for informational purposes only. 
-  It is not a substitute for professional medical advice. 
-  Please consult your doctor before making any health decisions.
+    <span class="notice-icon">!</span>
+    <span>
+      <strong>Health information notice:</strong>
+      ScanWise AI is for informational purposes only.
+      It is not a substitute for professional medical advice.
+      Please consult your doctor before making health decisions.
+    </span>
   </div>
-  
-  <div class="container">
-    <h1>SCANWISE AI</h1>
-    <p>A personalised food safety and nutrition app that recommends what you should eat and what to avoid based on your health profile, allergies, medical conditions, dietary preferences, and nutritional needs—helping you make safer, healthier food choices every day.</p>
-    <div id="upload-section" class="card">
 
-      <h2>Scan Food Label</h2>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="ScanWise AI home">
+      <span class="brand-mark">✳</span>
+      <span>ScanWise <em>AI</em></span>
+    </a>
 
-        <p>Take a picture of the ingredients label or upload an existing photo.</p>
+    <div class="header-note">
+      <span class="live-dot"></span>
+      Make informed food choices
+    </div>
+  </header>
 
-        <div class="upload-options">
+  <main class="container">
 
-          <button type="button" id="camera-btn">
-            📷 Take a Photo
-          </button>
+    <!-- HERO SECTION -->
+    <section class="hero">
 
-          <button type="button" id="gallery-btn">
-            🖼️ Upload from Gallery
-          </button>
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR PERSONAL FOOD COMPANION</p>
+
+        <h1>
+          Know what's inside.<br>
+          <span>Choose what's right.</span>
+        </h1>
+
+        <p class="intro">
+          Understand food ingredients in the context of your
+          health profile, allergies and everyday nutrition goals.
+        </p>
+
+        <div class="hero-points">
+          <span><b>✓</b> Ingredient scanning</span>
+          <span><b>✓</b> Personalised context</span>
+          <span><b>✓</b> Clear food insights</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle circle-one"></div>
+        <div class="art-circle circle-two"></div>
+        <div class="leaf-art">✳</div>
+
+        <div class="art-caption">
+          <span>SCAN</span>
+          <strong>Eat with<br>awareness.</strong>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="workspace">
+
+      <!-- FOOD LABEL UPLOAD -->
+      <section id="upload-section" class="card upload-card">
+
+        <div class="section-heading">
+          <span class="section-icon">⌕</span>
+
+          <div>
+            <p class="step-label">STEP 01</p>
+            <h2>Scan a food label</h2>
+            <p class="section-subtitle">
+              Take a clear photo of the ingredients list
+              or choose an image.
+            </p>
+          </div>
+        </div>
+
+        <div class="upload-zone">
+
+          <div class="upload-symbol">＋</div>
+
+          <h3>Bring your food label</h3>
+
+          <p>
+            Choose a photo with the ingredients text
+            clearly visible.
+          </p>
+
+          <div class="upload-options">
+
+            <button
+              type="button"
+              id="camera-btn"
+              class="button button-primary"
+            >
+              📷 Take a Photo
+            </button>
+            <button
+              type="button"
+              id="gallery-btn"
+              class="button button-secondary"
+            >
+              🖼️ Choose from Gallery
+            </button>
+
+          </div>
+
+          <input
+            type="file"
+            id="camera-input"
+            accept="image/*"
+            capture="environment"
+            hidden
+          >
+
+          <input
+            type="file"
+            id="file-input"
+            accept="image/*"
+            hidden
+          >
 
         </div>
 
-        <!-- Camera input -->
-        <input
-          type="file"
-          id="camera-input"
-          accept="image/*"
-          capture="environment"
-          hidden
-        >
-
-        <!-- Gallery input -->
-        <input
-          type="file"
-          id="file-input"
-          accept="image/*"
-          hidden
-        >
-
-        <!-- Image preview -->
         <img id="preview" alt="Food label preview">
 
+        <button
+          type="button"
+          id="extract-btn"
+          class="button button-primary button-wide"
+          disabled
+        >
+          Extract ingredients <span>→</span>
+        </button>
+
+        <p
+          id="extract-status"
+          class="status-message"
+          aria-live="polite"
+        ></p>
+
+      </section>
+
+      <!-- HEALTH PROFILE -->
+      <section id="profile-section" class="card profile-card">
+
+        <div class="section-heading">
+          <span class="section-icon">♡</span>
+
+          <div>
+            <p class="step-label">STEP 02</p>
+            <h2>Your health profile</h2>
+
+            <p class="section-subtitle">
+              Share only what is relevant to your food choices.
+            </p>
+          </div>
+        </div>
+
+        <div class="profile-fields">
+
+          <div class="field">
+            <label for="name">
+              Name <span class="optional">(optional)</span>
+            </label>
+
+            <input
+              type="text"
+              id="name"
+              placeholder="What should we call you?"
+            >
+          </div>
+
+          <div class="field">
+            <label for="age">Age</label>
+
+            <input
+              type="number"
+              id="age"
+              placeholder="Your age"
+              min="1"
+              max="120"
+            >
+          </div>
+
+          <div class="field">
+            <label for="gender">Gender</label>
+
+            <select id="gender">
+              <option value="">Select</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="profile-group">
+
+          <p class="group-label">
+            Health conditions
+            <span>(select all that apply)</span>
+          </p>
+
+          <div class="condition-grid">
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="diabetes" value="Diabetes">
+              <label for="diabetes">Diabetes</label>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="hypertension" value="Hypertension">
+              <label for="hypertension">Hypertension</label>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="thyroid" value="Thyroid">
+              <label for="thyroid">Thyroid</label>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="heart" value="Heart Disease">
+              <label for="heart">Heart disease</label>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="pcos" value="PCOS">
+              <label for="pcos">PCOS</label>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="pcod" value="PCOD">
+              <label for="pcod">PCOD</label>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="field">
+          <label for="other-conditions">
+            Other health conditions
+            <span class="optional">(optional)</span>
+          </label>
+
+          <textarea
+            id="other-conditions"
+            rows="2"
+            placeholder="Add any other relevant condition..."
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="allergies">
+            Food allergies
+            <span class="optional">(important)</span>
+          </label>
+
+          <textarea
+            id="allergies"
+            rows="2"
+            placeholder="e.g. peanuts, milk, sunflower oil..."
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="goals">Your health goals</label>
+
+          <textarea
+            id="goals"
+            rows="2"
+            placeholder="e.g. balanced nutrition, weight management, muscle gain..."
+          ></textarea>
+        </div>
+
+        <button
+          type="button"
+          id="save-profile-btn"
+          class="button button-secondary button-wide"
+        >
+          Save profile <span>✓</span>
+        </button>
+
+        <p
+          id="profile-status"
+          class="status-message"
+          aria-live="polite"
+        ></p>
+
+      </section>
+
     </div>
 
-    <div id="profile-section" class="card">
-      <h2>Your Health Profile</h2>
+    <!-- OCR INGREDIENT REVIEW -->
+    <section id="review-section" class="card review-card" hidden>
 
-      <label>Name</label>
-      <input type="text" id="name" placeholder="Name">
+      <div class="section-heading">
+        <span class="section-icon">✎</span>
 
-      <label>Age</label>
-      <input type="number" id="age" placeholder="Age">
+        <div>
+          <p class="step-label">STEP 03</p>
+          <h2>Review detected ingredients</h2>
 
-      <label>Gender</label>
-      <select id="gender">
-        <option value="">Select</option>
-        <option value="male">Male</option>
-        <option value="female">Female</option>
-        <option value="other">Other</option>
-      </select>
-
-      <label>Health Conditions</label>
-      <div class="checkbox-group">
-        <input type="checkbox" id="diabetes" value="Diabetes">
-        <label for="diabetes">Diabetes</label>
-      </div>
-      <div class="checkbox-group">
-        <input type="checkbox" id="hypertension" value="Hypertension">
-        <label for="hypertension">Hypertension</label>
-      </div>
-      <div class="checkbox-group">
-        <input type="checkbox" id="thyroid" value="Thyroid">
-        <label for="thyroid">Thyroid</label>
-      </div>
-      <div class="checkbox-group">
-        <input type="checkbox" id="heart" value="Heart Disease">
-        <label for="heart">Heart Disease</label>
-      </div>
-      <div class="checkbox-group">
-        <input type="checkbox" id="pcos" value="PCOS">
-        <label for="pcos">PCOS</label>
-      </div>
-      <div class="checkbox-group">
-        <input type="checkbox" id="pcod" value="PCOD">
-        <label for="pcod">PCOD</label>
-      </div>
-      <div>
-
-      <label>Any Other Conditions</label>
-      <textarea id="other-conditions" placeholder="Any other health condition or disease"></textarea>
-      </div>
-      <div>
-      <label>Allergies</label>
-      <textarea id="allergies" placeholder="e.g. Nuts, Gluten, Lactose..."></textarea>
-      </div>
-      <div >
-      <label>Health Goals</label>
-      <textarea id="goals" placeholder="e.g. Weight loss, Muscle gain, Heart health...."></textarea>
+          <p class="section-subtitle">
+            Please check the extracted text.
+            OCR can occasionally misread labels.
+          </p>
+        </div>
       </div>
 
-      <button id="save-profile-btn">Save Profile</button>
+      <div class="field">
 
-    </div>
+        <label for="ingredients-review">
+          Ingredients list
+        </label>
 
-    <button id="analyze-btn" disabled>Analyze</button>
+        <textarea
+          id="ingredients-review"
+          rows="6"
+          placeholder="Extracted ingredients will appear here..."
+        ></textarea>
 
-    <div id="result-section" class="card" style="display:none;">
+      </div>
+
+      <p id="ocr-confidence" class="helper-text"></p>
+
+      <button
+        type="button"
+        id="analyze-btn"
+        class="button button-primary button-wide"
+        disabled
+      >
+        Analyse this food <span>→</span>
+      </button>
+
+    </section>
+
+    <!-- ANALYSIS RESULTS -->
+    <section
+      id="result-section"
+      class="card result-card"
+      style="display:none;"
+      aria-live="polite"
+    >
+
+      <div class="result-topline">
+        <span class="step-label">YOUR SCAN RESULTS</span>
+        <span class="result-spark">✳</span>
+      </div>
+
       <div id="verdict"></div>
-      <div id="ingredients-box"></div>
-      <div id="analysis-cards"></div>
-      <button id="reset-btn">Scan Another Product</button>
-    </div>
-    <div id="footer-disclaimer">
-      ⚠️ For informational purposes only. Not medical advice.
-      Always consult your doctor before making health decisions.
-    </div>
 
-  </div>
+      <div id="ingredients-box"></div>
+
+      <div id="analysis-cards"></div>
+
+      <button
+        type="button"
+        id="reset-btn"
+        class="button button-secondary button-wide"
+      >
+        Scan another product <span>↻</span>
+      </button>
+
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="trust-strip">
+
+      <div>
+        <span>01</span>
+        <p>
+          <strong>Scan</strong>
+          <small>Capture the label</small>
+        </p>
+      </div>
+
+      <div>
+        <span>02</span>
+        <p>
+          <strong>Review</strong>
+          <small>Check ingredients</small>
+        </p>
+      </div>
+
+      <div>
+        <span>03</span>
+        <p>
+          <strong>Understand</strong>
+          <small>Explore food insights</small>
+        </p>
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer-disclaimer">
+      <span>ⓘ</span>
+      ScanWise AI provides general food and nutrition information,
+      not medical advice or a guarantee of food safety.
+      Always verify product labels and consult your healthcare
+      professional for personal advice.
+    </footer>
+
+  </main>
 
   <script src="app.js"></script>
+
 </body>
 </html>
